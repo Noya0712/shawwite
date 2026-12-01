@@ -58,6 +58,133 @@
     { title: 'Panen Segar Banyuwangi', sub: 'Suara Alam & Burung Pagi', progress: 78 }
   ];
 
+  // Sampel katalog buah bawaan (tampil otomatis bila database cloud belum terhubung/kosong)
+  const DEFAULT_SAMPLE_PRODUCTS = [
+    {
+      id: 'prd-01', db_id: 1, seller_id: 3,
+      nama: 'Mangga Harum Manis', kategori: 'Buah Lokal',
+      harga: 32000, stok: 25,
+      deskripsi: 'Mangga pilihan matang pohon dengan rasa manis segar paripurna. Cocok untuk rujak manis atau dimakan langsung.',
+      imageUrl: 'https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=800&q=80',
+      unggulan: true, rating: 4.9, review_count: 2,
+      inquiry_count: 2, total_qty_ordered: 5, total_omzet: 160000,
+      seller_nama: 'Kebun ShawWite Utama', seller_wa: '6281234567890', seller_alamat: 'Kebun Nusantara, Banyuwangi',
+      reviews: [
+        { id: 1, product_id: 1, user_id: 5, nama_user: 'Siti Aminah', avatar_user: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80', role_user: 'pembeli', rating: 5, komentar: 'Mangga Harum Manisnya benar-benar matang pohon dan wangi banget! Dagingnya tebal dan serat halus.', created_at: '2026-11-12 10:15:00' },
+        { id: 2, product_id: 1, user_id: 6, nama_user: 'Rizky Pratama', avatar_user: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80', role_user: 'pembeli', rating: 5, komentar: 'Pengiriman cepat dan mangganya manis segar tanpa ada yang memar. Mantap!', created_at: '2026-11-13 14:22:00' }
+      ]
+    },
+    {
+      id: 'prd-02', db_id: 2, seller_id: 3,
+      nama: 'Apel Fuji Premium', kategori: 'Buah Impor',
+      harga: 48000, stok: 18,
+      deskripsi: 'Apel Fuji kemerahan dengan tekstur garing (crunchy) dan kaya air. Didatangkan langsung dari perkebunan terbaik.',
+      imageUrl: 'https://images.unsplash.com/photo-1560806887-1e4cd0b6fac6?auto=format&fit=crop&w=800&q=80',
+      unggulan: true, rating: 4.9, review_count: 1,
+      inquiry_count: 2, total_qty_ordered: 4, total_omzet: 192000,
+      seller_nama: 'Kebun ShawWite Utama', seller_wa: '6281234567890', seller_alamat: 'Kebun Nusantara, Banyuwangi',
+      reviews: [
+        { id: 3, product_id: 2, user_id: 7, nama_user: 'Dewi Lestari', avatar_user: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80', role_user: 'pembeli', rating: 5, komentar: 'Apel Fuji-nya super crunchy dan manis berair. Anak-anak di rumah suka sekali.', created_at: '2026-11-13 18:40:00' }
+      ]
+    },
+    {
+      id: 'prd-03', db_id: 3, seller_id: 3,
+      nama: 'Pisang Cavendish Sun', kategori: 'Buah Tropis',
+      harga: 24000, stok: 30,
+      deskripsi: 'Pisang berkualitas tinggi yang mulus, kuning merata, dan kaya potasium. Sangat cocok untuk sarapan sehat.',
+      imageUrl: 'https://images.unsplash.com/photo-1603833665858-e61d17a86224?auto=format&fit=crop&w=800&q=80',
+      unggulan: false, rating: 4.8, review_count: 0,
+      inquiry_count: 1, total_qty_ordered: 3, total_omzet: 72000,
+      seller_nama: 'Kebun ShawWite Utama', seller_wa: '6281234567890', seller_alamat: 'Kebun Nusantara, Banyuwangi',
+      reviews: []
+    },
+    {
+      id: 'prd-04', db_id: 4, seller_id: 4,
+      nama: 'Jeruk Dekopon Manis', kategori: 'Buah Lokal',
+      harga: 45000, stok: 12,
+      deskripsi: 'Jeruk tanpa biji dengan ciri khas benjolan di atasnya. Bulirnya besar, sangat manis, dan mudah dikupas.',
+      imageUrl: 'https://images.unsplash.com/photo-1582979512210-99b6a53386f9?auto=format&fit=crop&w=800&q=80',
+      unggulan: true, rating: 4.9, review_count: 1,
+      inquiry_count: 1, total_qty_ordered: 3, total_omzet: 135000,
+      seller_nama: 'Hendi Glagah Orchard', seller_wa: '6281398765432', seller_alamat: 'Glagah Orchard, Banyuwangi',
+      reviews: [
+        { id: 4, product_id: 4, user_id: 5, nama_user: 'Siti Aminah', avatar_user: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80', role_user: 'pembeli', rating: 5, komentar: 'Jeruk Dekopon dari Hendi Banyuwangi Fresh ukurannya besar-besar, manis segar dan tanpa biji!', created_at: '2026-11-14 09:05:00' }
+      ]
+    },
+    {
+      id: 'prd-05', db_id: 5, seller_id: 4,
+      nama: 'Anggur Red Globe', kategori: 'Buah Impor',
+      harga: 65000, stok: 14,
+      deskripsi: 'Anggur merah besar pilihan kualitas ekspor. Rasanya sangat manis, segar renyah, dan dagingnya tebal.',
+      imageUrl: 'https://images.unsplash.com/photo-1596363505729-4190a9506133?auto=format&fit=crop&w=800&q=80',
+      unggulan: false, rating: 4.8, review_count: 0,
+      inquiry_count: 1, total_qty_ordered: 2, total_omzet: 130000,
+      seller_nama: 'Hendi Glagah Orchard', seller_wa: '6281398765432', seller_alamat: 'Glagah Orchard, Banyuwangi',
+      reviews: []
+    },
+    {
+      id: 'prd-06', db_id: 6, seller_id: 3,
+      nama: 'Semangka Merah Segar', kategori: 'Buah Tropis',
+      harga: 28000, stok: 15,
+      deskripsi: 'Semangka merah segar kaya air yang manis renyah. Pelepas dahaga sempurna di siang hari.',
+      imageUrl: 'https://images.unsplash.com/photo-1589984662646-e7b2e4962f18?auto=format&fit=crop&w=800&q=80',
+      unggulan: false, rating: 4.8, review_count: 0,
+      inquiry_count: 0, total_qty_ordered: 0, total_omzet: 0,
+      seller_nama: 'Kebun ShawWite Utama', seller_wa: '6281234567890', seller_alamat: 'Kebun Nusantara, Banyuwangi',
+      reviews: []
+    },
+    {
+      id: 'prd-07', db_id: 7, seller_id: 4,
+      nama: 'Alpukat Mentega Super', kategori: 'Buah Lokal',
+      harga: 38000, stok: 20,
+      deskripsi: 'Alpukat dengan daging buah kuning, tebal, dan bertekstur pulen seperti mentega. Gurih alami tanpa serat.',
+      imageUrl: 'https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?auto=format&fit=crop&w=800&q=80',
+      unggulan: true, rating: 4.9, review_count: 1,
+      inquiry_count: 1, total_qty_ordered: 2, total_omzet: 76000,
+      seller_nama: 'Hendi Glagah Orchard', seller_wa: '6281398765432', seller_alamat: 'Glagah Orchard, Banyuwangi',
+      reviews: [
+        { id: 5, product_id: 7, user_id: 6, nama_user: 'Rizky Pratama', avatar_user: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80', role_user: 'pembeli', rating: 5, komentar: 'Alpukat menteganya pulen kuning merata, dibuat jus maupun dimakan langsung enak banget.', created_at: '2026-11-14 20:10:00' }
+      ]
+    },
+    {
+      id: 'prd-08', db_id: 8, seller_id: 3,
+      nama: 'Stroberi Ciwidey', kategori: 'Buah Beri',
+      harga: 30000, stok: 10,
+      deskripsi: 'Stroberi segar dari dataran tinggi Ciwidey. Perpaduan rasa manis dan asam yang menyegarkan.',
+      imageUrl: 'https://images.unsplash.com/photo-1464965911861-746a04b4bca6?auto=format&fit=crop&w=800&q=80',
+      unggulan: false, rating: 4.8, review_count: 0,
+      inquiry_count: 0, total_qty_ordered: 0, total_omzet: 0,
+      seller_nama: 'Kebun ShawWite Utama', seller_wa: '6281234567890', seller_alamat: 'Kebun Nusantara, Banyuwangi',
+      reviews: []
+    },
+    {
+      id: 'prd-09', db_id: 9, seller_id: 3,
+      nama: 'Parcel Santorini Royal', kategori: 'Paket Parcel',
+      harga: 185000, stok: 8,
+      deskripsi: 'Rangkaian parcel buah premium berisi Apel Fuji, Anggur, Jeruk Dekopon, dan kartu ucapan eksklusif bergaya Santorini.',
+      imageUrl: 'https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&w=800&q=80',
+      unggulan: true, rating: 5.0, review_count: 1,
+      inquiry_count: 1, total_qty_ordered: 1, total_omzet: 185000,
+      seller_nama: 'Kebun ShawWite Utama', seller_wa: '6281234567890', seller_alamat: 'Kebun Nusantara, Banyuwangi',
+      reviews: [
+        { id: 6, product_id: 9, user_id: 7, nama_user: 'Dewi Lestari', avatar_user: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80', role_user: 'pembeli', rating: 5, komentar: 'Parcel Santorini Royal kemasannya sangat mewah dan buah di dalamnya segar semua untuk hantaran.', created_at: '2026-11-15 11:30:00' }
+      ]
+    },
+    {
+      id: 'prd-10', db_id: 10, seller_id: 4,
+      nama: 'Buah Naga Merah Organik', kategori: 'Buah Tropis',
+      harga: 26000, stok: 22,
+      deskripsi: 'Buah naga merah asli Banyuwangi yang dipetik matang pohon, manis segar dan kaya antioksidan alami.',
+      imageUrl: 'https://images.unsplash.com/photo-1527325678964-54921661f888?auto=format&fit=crop&w=800&q=80',
+      unggulan: false, rating: 4.9, review_count: 1,
+      inquiry_count: 1, total_qty_ordered: 2, total_omzet: 52000,
+      seller_nama: 'Hendi Glagah Orchard', seller_wa: '6281398765432', seller_alamat: 'Glagah Orchard, Banyuwangi',
+      reviews: [
+        { id: 7, product_id: 10, user_id: 5, nama_user: 'Siti Aminah', avatar_user: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80', role_user: 'pembeli', rating: 5, komentar: 'Buah naga organik asli Banyuwangi memang juara manisnya!', created_at: '2026-11-15 16:45:00' }
+      ]
+    }
+  ];
+
   const escapeHTML = (str) => {
     const div = document.createElement('div');
     div.textContent = str || '';
@@ -2166,7 +2293,9 @@
       const data = await apiRequest('bootstrap', 'GET');
       state.currentUser = data.currentUser;
       state.demoAccounts = data.demoAccounts || [];
-      state.products = data.products || [];
+      state.products = (Array.isArray(data.products) && data.products.length > 0)
+        ? data.products
+        : DEFAULT_SAMPLE_PRODUCTS;
       state.users = data.users || [];
       state.inquiries = data.inquiries || [];
       state.allReviews = data.allReviews || [];
@@ -2203,8 +2332,13 @@
         window.openDetailModal(productParam);
       }
     } catch (error) {
-      console.error('Gagal memuat data dari MySQL shawwite:', error);
-      showToast('Pastikan Apache & MySQL di XAMPP aktif: ' + error.message, '⚠️');
+      console.warn('Database backend belum terhubung, menampilkan katalog sampel buah:', error.message);
+      state.products = DEFAULT_SAMPLE_PRODUCTS;
+      applyRolePermissionsUI();
+      renderCatalog();
+      renderDashboard();
+      renderAdminUsers();
+      renderDemoAccountsModal();
     } finally {
       setTimeout(() => {
         document.getElementById('loadingScreen').classList.add('hidden');
