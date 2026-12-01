@@ -1,0 +1,68 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+[build]
+  command = "npm run build:netlify"
+  publish = "netlify-dist"
+
+# ============================================================================
+# 1. REVERSE PROXY API KE BACKEND PHP & MYSQL DI RAILWAY
+#    Semua request ke /api.php dan /api diteruskan secara transparan (tanpa CORS)
+# ============================================================================
+[[redirects]]
+  from = "/api.php"
+  to = "https://shawwite-production.up.railway.app/api.php"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api"
+  to = "https://shawwite-production.up.railway.app/api.php"
+  status = 200
+  force = true
+
+# ============================================================================
+# 2. REWRITE HALAMAN PHP KE FILE HTML STATIS (TAMPILAN 100% ASLI)
+#    Menjaga seluruh tautan .php (login.php, register.php, index.php) tetap aktif
+# ============================================================================
+[[redirects]]
+  from = "/index.php"
+  to = "/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/login.php"
+  to = "/login.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/login"
+  to = "/login.html"
+  status = 200
+
+[[redirects]]
+  from = "/register.php"
+  to = "/register.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/register"
+  to = "/register.html"
+  status = 200
+
+# ============================================================================
+# 3. HEADER KEAMANAN & CACHE ASET
+# ============================================================================
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"

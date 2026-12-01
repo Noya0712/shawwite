@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "node scripts/dev.js",
     "start": "node scripts/dev.js",
+    "build:netlify": "node scripts/build-netlify.js",
     "db:seed": "node scripts/seed.js"
   },
   "keywords": [

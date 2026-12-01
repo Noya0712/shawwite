@@ -24,6 +24,7 @@
 !/bootstrap/cache/.gitignore
 
 # 4. File Build & RuntimeSementara
+/netlify-dist/
 /public/build
 /public/hot
 /public/storage
