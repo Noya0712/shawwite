@@ -70,24 +70,32 @@ function buildIndexHtml() {
   ].join('\n');
 }
 
+function applyCacheBusting(html, version) {
+  return html
+    .replace(/assets\/js\/app\.js(\?v=[^"']*)?/g, `assets/js/app.js?v=${version}`)
+    .replace(/assets\/css\/style\.css(\?v=[^"']*)?/g, `assets/css/style.css?v=${version}`)
+    .replace(/assets\/css\/auth\.css(\?v=[^"']*)?/g, `assets/css/auth.css?v=${version}`);
+}
+
 function main() {
   console.log('🍍 Building ShawWite Fruits static frontend for Netlify...');
+  const buildVersion = Date.now().toString();
 
   // Bersihkan folder output lama
   fs.rmSync(OUT_DIR, { recursive: true, force: true });
   fs.mkdirSync(OUT_DIR, { recursive: true });
 
   // 1. Bangun index.html (identik dengan index.php)
-  fs.writeFileSync(path.join(OUT_DIR, 'index.html'), buildIndexHtml(), 'utf8');
+  fs.writeFileSync(path.join(OUT_DIR, 'index.html'), applyCacheBusting(buildIndexHtml(), buildVersion), 'utf8');
   console.log('  ✓ netlify-dist/index.html');
 
   // 2. Bangun login.html (identik dengan login.php)
-  const loginHtml = stripPhpBlocks(readText('login.php'));
+  const loginHtml = applyCacheBusting(stripPhpBlocks(readText('login.php')), buildVersion);
   fs.writeFileSync(path.join(OUT_DIR, 'login.html'), loginHtml, 'utf8');
   console.log('  ✓ netlify-dist/login.html');
 
   // 3. Bangun register.html (identik dengan register.php)
-  const registerHtml = stripPhpBlocks(readText('register.php'));
+  const registerHtml = applyCacheBusting(stripPhpBlocks(readText('register.php')), buildVersion);
   fs.writeFileSync(path.join(OUT_DIR, 'register.html'), registerHtml, 'utf8');
   console.log('  ✓ netlify-dist/register.html');
 

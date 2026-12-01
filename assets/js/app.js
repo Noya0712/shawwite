@@ -2289,6 +2289,11 @@
     loadLocalTheme();
     bindEvents();
 
+    // Tampilkan katalog sampel buah secara instan agar halaman tidak pernah terlihat kosong
+    state.products = [...DEFAULT_SAMPLE_PRODUCTS];
+    applyRolePermissionsUI();
+    renderCatalog();
+
     try {
       const data = await apiRequest('bootstrap', 'GET');
       state.currentUser = data.currentUser;
